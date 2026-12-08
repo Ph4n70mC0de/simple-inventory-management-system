@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
   FormField,
+  PasswordInput,
 } from "../../components/ui";
 import { ApiClientError } from "../../lib/api-client";
 import { useAuth } from "./auth-context";
@@ -111,16 +112,14 @@ export function ChangePasswordForm({
         required
         error={fieldErrors.currentPassword}
       >
-        <input
+        <PasswordInput
           id="current-password"
           name="currentPassword"
-          type="password"
           autoComplete="current-password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
           aria-invalid={fieldErrors.currentPassword ? "true" : undefined}
           aria-describedby={fieldErrors.currentPassword ? "current-password-error" : undefined}
-          className="block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
         />
       </FormField>
 
@@ -131,16 +130,14 @@ export function ChangePasswordForm({
         helperText="Minimum 8 characters."
         error={fieldErrors.newPassword}
       >
-        <input
+        <PasswordInput
           id="new-password"
           name="newPassword"
-          type="password"
           autoComplete="new-password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           aria-invalid={fieldErrors.newPassword ? "true" : undefined}
           aria-describedby={fieldErrors.newPassword ? "new-password-error" : "new-password-helper"}
-          className="block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
         />
       </FormField>
 
@@ -150,16 +147,14 @@ export function ChangePasswordForm({
         required
         error={fieldErrors.confirmPassword}
       >
-        <input
+        <PasswordInput
           id="confirm-password"
           name="confirmPassword"
-          type="password"
           autoComplete="new-password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           aria-invalid={fieldErrors.confirmPassword ? "true" : undefined}
           aria-describedby={fieldErrors.confirmPassword ? "confirm-password-error" : undefined}
-          className="block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
         />
       </FormField>
 

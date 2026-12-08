@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { Button, ConfirmDialog, FormField, StatusBadge } from "../components/ui";
+import { Button, ConfirmDialog, FormField, PasswordInput, StatusBadge } from "../components/ui";
 
 describe("UI primitives accessibility & behavior", () => {
   it("renders StatusBadge with non-color text labels for all statuses", () => {
@@ -64,5 +64,31 @@ describe("UI primitives accessibility & behavior", () => {
 
     await user.keyboard("{Escape}");
     expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("toggles PasswordInput visibility when clicking the eye icon button", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <FormField id="test-pw" label="Password" required>
+        <PasswordInput id="test-pw" defaultValue="Secret123!" />
+      </FormField>,
+    );
+
+    const input = screen.getByLabelText(/Password/i);
+    expect(input).toHaveAttribute("type", "password");
+
+    const toggleButton = screen.getByRole("button", { name: "Show characters" });
+    expect(toggleButton).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(toggleButton);
+    expect(input).toHaveAttribute("type", "text");
+    expect(screen.getByRole("button", { name: "Hide characters" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Hide characters" }));
+    expect(input).toHaveAttribute("type", "password");
   });
 });

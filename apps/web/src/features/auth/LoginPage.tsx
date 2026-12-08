@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
   FormField,
+  PasswordInput,
 } from "../../components/ui";
 import { ApiClientError } from "../../lib/api-client";
 import { useAuth } from "./auth-context";
@@ -99,16 +100,14 @@ export function LoginPage() {
               </FormField>
 
               <FormField id="login-password" label="Password" required error={fieldErrors.password}>
-                <input
+                <PasswordInput
                   id="login-password"
                   name="password"
-                  type="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   aria-invalid={fieldErrors.password ? "true" : undefined}
                   aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
-                  className="block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
                 />
               </FormField>
 

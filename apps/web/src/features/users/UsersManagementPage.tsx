@@ -15,6 +15,7 @@ import {
   EmptyState,
   FormField,
   LoadingSkeleton,
+  PasswordInput,
 } from "../../components/ui";
 import { ApiClientError } from "../../lib/api-client";
 import { useAuth } from "../auth/auth-context";
@@ -317,14 +318,13 @@ export function UsersManagementPage() {
                   required
                   helperText="Minimum 8 characters. User must rotate this password at first login."
                 >
-                  <input
+                  <PasswordInput
                     id="create-temp-password"
-                    type="password"
                     value={temporaryPassword}
                     onChange={(event) => setTemporaryPassword(event.target.value)}
                     minLength={8}
                     required
-                    className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                    className="h-10 w-full rounded-md border border-slate-300 bg-white pl-3 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                   />
                 </FormField>
 
@@ -373,14 +373,13 @@ export function UsersManagementPage() {
                     required
                     helperText="Minimum 8 characters. User must change it on next sign-in."
                   >
-                    <input
+                    <PasswordInput
                       id="reset-temp-password"
-                      type="password"
                       value={resetPasswordInput}
                       onChange={(event) => setResetPasswordInput(event.target.value)}
                       minLength={8}
                       required
-                      className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                      className="h-10 w-full rounded-md border border-slate-300 bg-white pl-3 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                     />
                   </FormField>
                 </div>

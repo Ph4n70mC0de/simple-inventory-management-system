@@ -5,4 +5,5 @@ export { ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { FormField, type FormFieldProps } from "./FormField";
 export { LoadingSkeleton, type LoadingSkeletonProps } from "./LoadingSkeleton";
+export { PasswordInput, type PasswordInputProps } from "./PasswordInput";
 export { StatusBadge, type StatusBadgeProps, type StockStatus } from "./StatusBadge";
