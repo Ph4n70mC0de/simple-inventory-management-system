@@ -45,7 +45,7 @@ def create_stock_transaction(
     return entry
 
 
-def _build_transaction_filters(
+def build_transaction_filters(
     *,
     product_id: UUID | None,
     transaction_type: TransactionType | None,
@@ -79,7 +79,7 @@ def list_stock_transactions(
     date_to: date | None,
 ) -> tuple[list[tuple[StockTransaction, Product, User]], int]:
     """Return paginated immutable ledger entries joined with Product and User (no N+1)."""
-    conditions = _build_transaction_filters(
+    conditions = build_transaction_filters(
         product_id=product_id,
         transaction_type=transaction_type,
         date_from=date_from,

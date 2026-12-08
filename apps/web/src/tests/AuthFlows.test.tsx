@@ -122,7 +122,7 @@ describe("Authentication and RBAC route flows", () => {
     expect(screen.getByText("Password change required")).toBeInTheDocument();
   });
 
-  it("blocks INVENTORY_STAFF from /users while allowing ADMIN", () => {
+  it("blocks INVENTORY_STAFF from /users while allowing ADMIN", async () => {
     const staffUser = makeUser({ role: "INVENTORY_STAFF", full_name: "Sam Staff" });
 
     const { unmount } = render(
@@ -137,6 +137,13 @@ describe("Authentication and RBAC route flows", () => {
     unmount();
 
     const adminUser = makeUser({ role: "ADMIN" });
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify({ items: [adminUser], total: 1 }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
     render(
       <MemoryRouter initialEntries={["/users"]}>
         <AppRoutes initialUser={adminUser} skipInitialFetch />
@@ -144,6 +151,7 @@ describe("Authentication and RBAC route flows", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "User Management" })).toBeInTheDocument();
+    expect(await screen.findByText("ada@sims.local")).toBeInTheDocument();
   });
 
   it("calls logout endpoint on Sign Out and returns to /login", async () => {

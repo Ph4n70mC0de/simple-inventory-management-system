@@ -1,16 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import { AppShell } from "../components/layout/AppShell";
-import {
-  AlertBanner,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  StatusBadge,
-} from "../components/ui";
-import { useAuth } from "../features/auth/auth-context";
 import { AuthProvider } from "../features/auth/AuthProvider";
 import { ChangePasswordPage } from "../features/auth/ChangePasswordPage";
 import { LoginPage } from "../features/auth/LoginPage";
@@ -23,63 +12,9 @@ import { ProductCreatePage } from "../features/products/ProductCreatePage";
 import { ProductDetailPage } from "../features/products/ProductDetailPage";
 import { ProductEditPage } from "../features/products/ProductEditPage";
 import { ProductsListPage } from "../features/products/ProductsListPage";
+import { ReportsPage } from "../features/reports/ReportsPage";
 import { StockMovementPage } from "../features/stock/StockMovementPage";
-
-interface ProtectedPlaceholderProps {
-  pageTitle: string;
-  pageDescription: string;
-  milestoneNote: string;
-}
-
-function ProtectedPlaceholder({
-  pageTitle,
-  pageDescription,
-  milestoneNote,
-}: ProtectedPlaceholderProps) {
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
-
-  if (!user) {
-    return null;
-  }
-
-  async function handleSignOut() {
-    await signOut();
-    navigate("/login", { replace: true });
-  }
-
-  return (
-    <AppShell
-      user={{ fullName: user.full_name, email: user.email, role: user.role }}
-      pageTitle={pageTitle}
-      pageDescription={pageDescription}
-      onSignOut={() => void handleSignOut()}
-      headerActions={
-        <div className="flex items-center gap-2">
-          <StatusBadge status="IN_STOCK" />
-          <StatusBadge status="LOW_STOCK" />
-          <StatusBadge status="OUT_OF_STOCK" />
-        </div>
-      }
-    >
-      <div className="space-y-4">
-        <AlertBanner variant="info" title="Authenticated Shell" message={milestoneNote} />
-        <Card>
-          <CardHeader>
-            <CardTitle>{pageTitle}</CardTitle>
-            <CardDescription>{pageDescription}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-slate-600">
-              Signed in as <span className="font-medium text-slate-900">{user.full_name}</span> (
-              {user.role}).
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    </AppShell>
-  );
-}
+import { UsersManagementPage } from "../features/users/UsersManagementPage";
 
 export interface AppRoutesProps {
   initialUser?: UserProfile | null;
@@ -175,11 +110,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/reports"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Reports"
-                pageDescription="View current inventory summaries and date/type-filtered transaction reports."
-                milestoneNote="Inventory and transaction reports will connect to /api/v1/reports/* in Phase 7."
-              />
+              <ReportsPage />
             </RequireAuth>
           }
         />
@@ -188,11 +119,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           element={
             <RequireAuth>
               <RequireAdmin>
-                <ProtectedPlaceholder
-                  pageTitle="User Management"
-                  pageDescription="Administrator-only management of user accounts, roles, and active status."
-                  milestoneNote="Full user creation, role updates, and deactivation UI will be completed in Phase 7."
-                />
+                <UsersManagementPage />
               </RequireAdmin>
             </RequireAuth>
           }

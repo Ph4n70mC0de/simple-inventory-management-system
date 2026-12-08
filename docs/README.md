@@ -51,4 +51,5 @@
 - [x] **Phase 4 Complete:** Product CRUD, SKU normalization & duplicate check, search/filter/pagination, admin-only zero-balance archiving with audit logs, and Products UI/tests passing
 - [x] **Phase 5 Complete:** Atomic `SELECT ... FOR UPDATE` stock-in/out engine, immutable ledger endpoints, opening-balance support, real PostgreSQL concurrency/reconciliation tests, and Stock In / Stock Out / Movement History UI
 - [x] **Phase 6 Complete:** Consolidated `GET /api/v1/dashboard/summary` and `GET /api/v1/low-stock` endpoints, live Dashboard summary cards/attention table/recent movements, `/low-stock` separated filter UI, and fixture reconciliation tests
-- [ ] **Next step:** Begin **Phase 7** — Basic inventory & transaction reports (without CSV export in v1.0) and complete Administrator user management UI/API
+- [x] **Phase 7 Complete:** `GET /api/v1/reports/inventory` and `GET /api/v1/reports/transactions` (without CSV export in v1.0), complete `ADMIN`-only user management (`GET/POST /api/v1/users`, `PATCH /api/v1/users/{id}`) with immediate session revocation and audit logs, `/reports` and `/users` UI, and PostgreSQL integration & component tests
+- [ ] **Next step:** Begin **Phase 8** — Full-system Playwright E2E, security/accessibility/performance hardening, and PostgreSQL backup/restore rehearsal

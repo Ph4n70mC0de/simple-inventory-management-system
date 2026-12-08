@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 6 complete → **Next active milestone: Phase 7**  
+**Current milestone status:** Phase 7 complete → **Next active milestone: Phase 8**  
 
 ---
 
@@ -27,8 +27,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Completed** | Phase 2, Phase 3 |
 | **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Completed** | Phase 4 |
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Completed** | Phase 5 |
-| **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Next Active** | Phase 3, Phase 5, Phase 6 |
-| **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | Pending | Phase 7 |
+| **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Completed** | Phase 3, Phase 5, Phase 6 |
+| **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | **Next Active** | Phase 7 |
 | **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | Pending | Phase 8 |
 | **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending | Phase 9 |
 | **Phase 11** | Post-Launch Monitoring & Maintenance (Ongoing) | Ongoing post-launch | Phase 10 |
@@ -150,7 +150,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 7 — Reports and User Management Completion (`Next Active`)
+### Phase 7 — Reports and User Management Completion (`Completed`)
 **Goal:** Deliver basic inventory and transaction reports (without CSV export in v1.0) and complete administrator user management.  
 **Dependencies:** Phase 3, Phase 5, Phase 6.
 
@@ -162,11 +162,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P7-04` | Build Admin-only User Management UI (`/users`) | `REQ-08`, `US-AUTH-04` | Non-admin redirected/blocked; admin can create, edit role, deactivate/reactivate with confirmation dialog |
 | `P7-05` | Write report reconciliation tests and user management integration/component tests | `REQ-07`, `REQ-08` | Date boundary filters, period totals, and admin-only RBAC pass against Docker PostgreSQL |
 
-**Exit Gate:** Reports reconcile with database balances and ledger; administrators manage users end-to-end; `INVENTORY_STAFF` cannot access user administration.
+**Exit Gate:** Reports reconcile with database balances and ledger; administrators manage users end-to-end; `INVENTORY_STAFF` cannot access user administration. *(Satisfied)*
 
 ---
 
-### Phase 8 — Integration, Security, Performance, Accessibility & Backup Rehearsal
+### Phase 8 — Integration, Security, Performance, Accessibility & Backup Rehearsal (`Next Active`)
 **Goal:** Verify full-system correctness, Playwright E2E flows, security posture, accessibility, query indexes, and backup/restore readiness.  
 **Dependencies:** Phase 7.
 
