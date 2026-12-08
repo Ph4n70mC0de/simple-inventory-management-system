@@ -2,7 +2,7 @@
 
 **Project:** Simple Inventory Management System (SIMS)  
 **Release:** MVP / Version 1.0  
-**Phase Status:** Phase 6 Complete — Ready for Phase 7  
+**Phase Status:** Version 1.0 Release Candidate & Handover Package Complete *(Awaiting Hosted Deployment & Owner Sign-Off)*  
 **Date:** 2026-12-08  
 
 ---
@@ -21,6 +21,13 @@
 | [ADR-003: Authentication & Authorization](./decisions/ADR-003-authentication-and-authorization.md) | Backend-managed `HttpOnly` cookie sessions (`user_sessions`), CSRF protection, Argon2id, admin bootstrap, and server-side RBAC |
 | [ADR-004: Product Archive Policy](./decisions/ADR-004-product-archive-policy.md) | Admin-only soft-delete archiving requiring `quantity_on_hand == 0.00` while preserving movement history |
 | [ADR-005: Hosting & Deployment](./decisions/ADR-005-hosting-and-deployment.md) | Managed PostgreSQL + separate frontend/API hosts, dev/staging/prod isolation, CI/CD, backups, and RPO 24h / RTO 4h targets |
+| [Phase 8 Hardening Report](./phase-8-hardening-report.md) | Security headers, RBAC/CSRF matrix, Playwright E2E evidence, index/N+1 verification, and `pg_dump`/`pg_restore` rehearsal |
+| [Deployment & Environment Guide](./deployment.md) | Vercel, Render, Docker Compose staging, environment variables, pre-deploy migrations, and rollback runbook |
+| [Staging UAT Checklist](./staging-uat-checklist.md) | Section 14.5 14-scenario Acceptance Test Matrix verification and external staging sign-off gate |
+| [User Guide](./user-guide.md) | Daily operator walkthrough for login, dashboard, products, stock-in/out, low stock, and reports |
+| [Administrator Guide](./admin-guide.md) | Initial bootstrap CLI, `/users` management, archive policy, compensating stock entries, and audit review |
+| [Backup & Recovery Guide](./backup-and-recovery.md) | RPO/RTO targets, logical `pg_dump`/`pg_restore` steps, ledger parity SQL, and rehearsal evidence |
+| [Release Notes v1.0.0 & Readiness](./release-notes-v1.0.md) | Included MVP features, Section 17.5 smoke checklist, Section 25 readiness checklist, and Phase 11 maintenance cadence |
 
 ---
 
@@ -54,4 +61,5 @@
 - [x] **Phase 7 Complete:** `GET /api/v1/reports/inventory` and `GET /api/v1/reports/transactions` (without CSV export in v1.0), complete `ADMIN`-only user management (`GET/POST /api/v1/users`, `PATCH /api/v1/users/{id}`) with immediate session revocation and audit logs, `/reports` and `/users` UI, and PostgreSQL integration & component tests
 - [x] **Phase 8 Complete:** Security headers & DB timeout hardening, comprehensive PostgreSQL RBAC/CSRF/SQLi/XSS/index/N+1 integration tests (`36 passed`), full-journey Playwright E2E suite across desktop & mobile viewports, non-production `pg_dump`/`pg_restore` rehearsal (`0.41s`), and [Phase 8 Hardening Report](./phase-8-hardening-report.md)
 - [x] **Phase 9 (Engineering & Release Candidate UAT):** Multi-stage Dockerfiles (`apps/api/Dockerfile`, `apps/web/Dockerfile`), Vercel/Render configs (`apps/web/vercel.json`, `render.yaml`), `docker-compose.staging.yml`, production-guarded `app.cli.seed_staging` CLI + tests, full Section 14.5 UAT Playwright suite (`test:uat` -> 14/14 scenarios passed against compiled `dist/` + `APP_ENV=staging`), [Deployment Guide](./deployment.md), and [Staging UAT Checklist](./staging-uat-checklist.md)
-- [ ] **Next step:** Provision hosted cloud Staging environment, obtain Project Owner UAT sign-off, and execute **Phase 10** (Production deployment & handover)
+- [x] **Phase 10 (Handover Package & Smoke-Check Tooling):** Section 21 handover docs ([User Guide](./user-guide.md), [Administrator Guide](./admin-guide.md), [Deployment Guide](./deployment.md), [Backup & Recovery Guide](./backup-and-recovery.md), [Release Notes v1.0.0](./release-notes-v1.0.md)), non-destructive `app.cli.smoke_check` CLI + tests, and Section 17.5 / Section 25 checklists
+- [ ] **Next step (External Operations):** Provision cloud Staging & Production hosts, obtain Project Owner UAT sign-off, run `app.cli.smoke_check` against live Production HTTPS URL, and train designated staff/administrators

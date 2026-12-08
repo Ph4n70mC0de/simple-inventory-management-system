@@ -21,6 +21,9 @@ Start with [docs/README.md](docs/README.md) for the complete documentation index
 - [Requirements Baseline & Permission Matrix](docs/requirements.md)
 - [Prioritized MVP Backlog](docs/backlog.md)
 - [Development Standards & Playbook](docs/development-standards.md)
+- [User Guide](docs/user-guide.md) · [Administrator Guide](docs/admin-guide.md)
+- [Deployment Guide](docs/deployment.md) · [Backup & Recovery Guide](docs/backup-and-recovery.md)
+- [Phase 8 Hardening Report](docs/phase-8-hardening-report.md) · [Staging UAT Checklist](docs/staging-uat-checklist.md) · [Release Notes v1.0.0](docs/release-notes-v1.0.md)
 - Architecture Decision Records: [ADR-001](docs/decisions/ADR-001-application-architecture.md) · [ADR-002](docs/decisions/ADR-002-database-and-data-model.md) · [ADR-003](docs/decisions/ADR-003-authentication-and-authorization.md) · [ADR-004](docs/decisions/ADR-004-product-archive-policy.md) · [ADR-005](docs/decisions/ADR-005-hosting-and-deployment.md)
 
 ---
@@ -105,6 +108,28 @@ npm run test
 npm run build
 ```
 
+### Browser E2E, Staging Release Candidate & Production Smoke Checks
+
+Requires Docker Compose PostgreSQL running (`sims-db-test` on port `5434`):
+
+```powershell
+# Full-journey browser E2E suite (test DB)
+$env:APP_ENV = "test"
+cd apps/api; uv run python -m app.cli.prepare_e2e
+cd ../web; npm run test:e2e
+
+# Staging Release Candidate UAT against compiled dist/ + APP_ENV=staging
+$env:APP_ENV = "staging"
+cd apps/api; uv run python -m app.cli.seed_staging --reset-test-db
+cd ../web; npm run test:uat
+
+# Containerized local staging stack
+docker compose -f docker-compose.staging.yml up -d --build
+
+# Read-only deployment smoke check (run against Staging/Production API URL)
+cd apps/api; uv run python -m app.cli.smoke_check --base-url "https://<api-origin>"
+```
+
 ---
 
 ## Repository Layout
@@ -119,6 +144,8 @@ simple-inventory-management-system/
 ├── .env.example                    # Template environment variables
 ├── .gitignore
 ├── docker-compose.yml              # Local dev + isolated test PostgreSQL
+├── docker-compose.staging.yml      # Full containerized Staging stack (DB + API + Nginx SPA)
+├── render.yaml                     # Render blueprint for apps/api
 └── README.md
 ```
 

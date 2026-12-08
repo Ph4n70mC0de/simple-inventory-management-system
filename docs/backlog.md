@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 9 RC & automated UAT complete *(awaiting external cloud staging deploy & owner sign-off before Phase 10)*  
+**Current milestone status:** Release Candidate v1.0 & Handover Package complete *(awaiting external cloud hosting deploy, live smoke check & owner UAT sign-off)*  
 
 ---
 
@@ -30,7 +30,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Completed** | Phase 3, Phase 5, Phase 6 |
 | **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | **Completed** | Phase 7 |
 | **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | **RC Ready & Automated UAT Passed** *(Awaiting external host deploy & owner sign-off)* | Phase 8 |
-| **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending owner UAT sign-off | Phase 9 |
+| **Phase 10** | Production Deployment, Smoke Tests & Handover | **Handover Package & Smoke CLI Ready** *(Awaiting external cloud launch & training)* | Phase 9 |
 | **Phase 11** | Post-Launch Monitoring & Maintenance (Ongoing) | Ongoing post-launch | Phase 10 |
 
 ---
@@ -196,7 +196,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 10 — Production Deployment & Handover (`Next`)
+### Phase 10 — Production Deployment & Handover (`Handover Package Ready — External Cutover Pending`)
 **Goal:** Launch Version 1.0 securely to production, run smoke checks, and deliver complete user/admin/operations documentation.  
 **Dependencies:** Phase 9.
 
@@ -207,7 +207,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P10-03` | Execute Section 17.5 Production Smoke-Test Checklist | `REQ-01..09` | Every smoke check passes in production |
 | `P10-04` | Deliver handover docs (User Guide, Admin Guide, Deployment & Backup/Recovery Guide, Release Notes) & conduct user training | Handover | Section 25 Final Release Readiness Checklist 100% checked |
 
-**Exit Gate:** Production smoke tests pass, backups active, documentation handed over, and designated users trained.
+**Exit Gate:** Production smoke tests pass, backups active, documentation handed over, and designated users trained. *(Handover package — [User Guide](./user-guide.md), [Administrator Guide](./admin-guide.md), [Deployment Guide](./deployment.md), [Backup & Recovery Guide](./backup-and-recovery.md), [Release Notes v1.0.0](./release-notes-v1.0.md) — and `app.cli.smoke_check` CLI are complete; live hosted production provisioning, `smoke_check` execution over production HTTPS, and staff training remain external operational steps.)*
 
 ---
 
