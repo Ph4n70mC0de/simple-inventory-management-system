@@ -17,6 +17,9 @@ import {
 } from "../../components/ui";
 import { ApiClientError } from "../../lib/api-client";
 import { useAuth } from "../auth/auth-context";
+import { MovementHistoryTable } from "../stock/MovementHistoryTable";
+import { listStockTransactions } from "../stock/stock-api";
+import type { StockTransactionListResponse } from "../stock/types";
 import { archiveProduct, getProduct } from "./products-api";
 import type { ProductRecord } from "./types";
 
@@ -31,6 +34,36 @@ export function ProductDetailPage() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [confirmArchiveOpen, setConfirmArchiveOpen] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
+
+  const [historyData, setHistoryData] = useState<StockTransactionListResponse | null>(null);
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const [historyPage, setHistoryPage] = useState(1);
+
+  const loadHistory = useCallback(async () => {
+    if (!productId) {
+      setHistoryLoading(false);
+      return;
+    }
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      const result = await listStockTransactions({
+        product_id: productId,
+        page: historyPage,
+        page_size: 10,
+      });
+      setHistoryData(result);
+    } catch (error) {
+      if (error instanceof ApiClientError) {
+        setHistoryError(error.message);
+      } else {
+        setHistoryError("Failed to load stock movement history.");
+      }
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, [historyPage, productId]);
 
   const load = useCallback(async () => {
     if (!productId) {
@@ -57,6 +90,10 @@ export function ProductDetailPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    void loadHistory();
+  }, [loadHistory]);
 
   if (!user) {
     return null;
@@ -207,13 +244,13 @@ export function ProductDetailPage() {
                 {product.is_active ? (
                   <div className="flex flex-col gap-2 pt-2">
                     <Link
-                      to="/stock-in"
+                      to={`/stock-in?product_id=${product.id}`}
                       className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:bg-slate-50"
                     >
                       Record Stock In
                     </Link>
                     <Link
-                      to="/stock-out"
+                      to={`/stock-out?product_id=${product.id}`}
                       className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:bg-slate-50"
                     >
                       Record Stock Out
@@ -228,14 +265,18 @@ export function ProductDetailPage() {
             <CardHeader>
               <CardTitle>Stock Movement History</CardTitle>
               <CardDescription>
-                Product transaction ledger will display here once Phase 5 is connected.
+                Immutable ledger of stock-in and stock-out movements for this product.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <p className="text-sm text-slate-600">
-                All stock-in and stock-out movements for this product are preserved even if the
-                product is archived.
-              </p>
+            <CardContent className="p-0">
+              <MovementHistoryTable
+                data={historyData}
+                isLoading={historyLoading}
+                errorMessage={historyError}
+                onRetry={() => void loadHistory()}
+                onPageChange={(nextPage) => setHistoryPage(nextPage)}
+                hideProductColumn
+              />
             </CardContent>
           </Card>
 

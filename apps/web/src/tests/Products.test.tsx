@@ -80,20 +80,31 @@ describe("Products UI workflows", () => {
     const staff = makeUser({ role: "INVENTORY_STAFF", full_name: "Sam Staff" });
     const created = makeProduct({ id: "00000000-0000-0000-0000-000000000202", sku: "PEN-01" });
 
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(created), {
-          status: 201,
-          headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = String(input);
+      if (url === "/api/v1/products" && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(JSON.stringify(created), {
+            status: 201,
+            headers: { "Content-Type": "application/json" },
+          }),
+        );
+      }
+      if (url.startsWith("/api/v1/stock-transactions")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({ items: [], total: 0, page: 1, page_size: 10, total_pages: 1 }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      return Promise.resolve(
         new Response(JSON.stringify(created), {
           status: 200,
           headers: { "Content-Type": "application/json" },
         }),
       );
+    });
 
     render(
       <MemoryRouter initialEntries={["/products/new"]}>
@@ -153,12 +164,23 @@ describe("Products UI workflows", () => {
     const archivedProduct = makeProduct({ is_active: false, stock_status: "ARCHIVED" });
 
     const staff = makeUser({ role: "INVENTORY_STAFF", full_name: "Sam Staff" });
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(JSON.stringify(zeroProduct), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = String(input);
+      if (url.startsWith("/api/v1/stock-transactions")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({ items: [], total: 0, page: 1, page_size: 10, total_pages: 1 }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(zeroProduct), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    });
 
     const { unmount } = render(
       <MemoryRouter initialEntries={[`/products/${zeroProduct.id}`]}>
@@ -173,20 +195,31 @@ describe("Products UI workflows", () => {
     unmount();
 
     const admin = makeUser({ role: "ADMIN" });
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = String(input);
+      if (url.startsWith("/api/v1/stock-transactions")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({ items: [], total: 0, page: 1, page_size: 10, total_pages: 1 }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      if (init?.method === "DELETE") {
+        return Promise.resolve(
+          new Response(JSON.stringify(archivedProduct), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          }),
+        );
+      }
+      return Promise.resolve(
         new Response(JSON.stringify(zeroProduct), {
           status: 200,
           headers: { "Content-Type": "application/json" },
         }),
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify(archivedProduct), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }),
       );
+    });
 
     render(
       <MemoryRouter initialEntries={[`/products/${zeroProduct.id}`]}>

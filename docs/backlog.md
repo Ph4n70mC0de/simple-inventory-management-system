@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 4 complete → **Next active milestone: Phase 5**  
+**Current milestone status:** Phase 5 complete → **Next active milestone: Phase 6**  
 
 ---
 
@@ -25,8 +25,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 2** | UX Architecture, Wireframes & Visual Design System | **Completed** | Phase 0 |
 | **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Completed** | Phase 1 |
 | **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Completed** | Phase 2, Phase 3 |
-| **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Next Active** | Phase 4 |
-| **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | Pending | Phase 5 |
+| **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Completed** | Phase 4 |
+| **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Next Active** | Phase 5 |
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | Pending | Phase 3, Phase 5, Phase 6 |
 | **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | Pending | Phase 7 |
 | **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | Pending | Phase 8 |
@@ -119,7 +119,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 5 — Stock-In and Stock-Out Transaction Engine (`Next Active`)
+### Phase 5 — Stock-In and Stock-Out Transaction Engine (`Completed`)
 **Goal:** Deliver atomic, concurrency-safe stock-in and stock-out recording with immutable ledger history.  
 **Dependencies:** Phase 4.
 
@@ -131,11 +131,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P5-04` | Build Stock In form, Stock Out form (showing available balance + disable-on-submit), and Movement History table | `REQ-04`, `REQ-05`, `US-STOCK-01..05` | Displays updated balance on success and clear `INSUFFICIENT_STOCK` error on overdraft |
 | `P5-05` | Write concurrency & ledger reconciliation tests against Docker PostgreSQL | `REQ-04`, `REQ-05`, `US-STOCK-03` | Parallel stock-out requests cannot drive `quantity_on_hand < 0`; failed transactions leave balance & ledger unchanged |
 
-**Exit Gate:** Every stock movement updates product balance and immutable ledger atomically; concurrent stock-out attempts never create negative stock.
+**Exit Gate:** Every stock movement updates product balance and immutable ledger atomically; concurrent stock-out attempts never create negative stock. *(Satisfied)*
 
 ---
 
-### Phase 6 — Dashboard and Low-Stock Monitoring
+### Phase 6 — Dashboard and Low-Stock Monitoring (`Next Active`)
 **Goal:** Deliver single-query dashboard summary, attention table, recent activity, and dedicated Low Stock view.  
 **Dependencies:** Phase 5.
 

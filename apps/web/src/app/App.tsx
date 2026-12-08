@@ -21,6 +21,7 @@ import { ProductCreatePage } from "../features/products/ProductCreatePage";
 import { ProductDetailPage } from "../features/products/ProductDetailPage";
 import { ProductEditPage } from "../features/products/ProductEditPage";
 import { ProductsListPage } from "../features/products/ProductsListPage";
+import { StockMovementPage } from "../features/stock/StockMovementPage";
 
 interface ProtectedPlaceholderProps {
   pageTitle: string;
@@ -152,11 +153,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/stock-in"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Stock In"
-                pageDescription="Record received stock and inspect recent inbound ledger movements."
-                milestoneNote="Atomic stock-in transactions will connect to POST /api/v1/stock-transactions/in in Phase 5."
-              />
+              <StockMovementPage mode="STOCK_IN" />
             </RequireAuth>
           }
         />
@@ -164,11 +161,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/stock-out"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Stock Out"
-                pageDescription="Record released stock with server-side balance validation."
-                milestoneNote="Atomic stock-out transactions will connect to POST /api/v1/stock-transactions/out in Phase 5."
-              />
+              <StockMovementPage mode="STOCK_OUT" />
             </RequireAuth>
           }
         />
