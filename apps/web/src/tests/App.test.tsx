@@ -5,11 +5,9 @@ import { App } from "../app/App";
 import { ApiClientError, apiFetch } from "../lib/api-client";
 
 describe("App shell", () => {
-  it("renders the SIMS main heading", () => {
+  it("renders the Dashboard shell heading on initial navigation", () => {
     render(<App />);
-    expect(
-      screen.getByRole("heading", { name: "Simple Inventory Management System" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
   });
 });
 

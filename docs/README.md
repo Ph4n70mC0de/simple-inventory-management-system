@@ -2,7 +2,7 @@
 
 **Project:** Simple Inventory Management System (SIMS)  
 **Release:** MVP / Version 1.0  
-**Phase Status:** Phase 1 Complete — Ready for Phase 2  
+**Phase Status:** Phase 2 Complete — Ready for Phase 3  
 **Date:** 2026-12-08  
 
 ---
@@ -15,6 +15,7 @@
 | [Requirements Baseline & Scope Register](./requirements.md) | Traceability matrix (`REQ-01..09`), user stories, approved `ADMIN`/`INVENTORY_STAFF` permission matrix, business rules, non-functional requirements, and resolved Appendix A decisions |
 | [Prioritized MVP Backlog](./backlog.md) | Milestone-by-milestone delivery plan (`Phase 0` through `Phase 11`), acceptance criteria, and phase exit gates |
 | [Development Standards & Playbook](./development-standards.md) | Repository layout, React/TS & FastAPI/SQLAlchemy conventions, PostgreSQL-only testing standards, security hygiene, and milestone execution workflow |
+| [UX Architecture & Design System](./ux-design-system.md) | Sitemap, role navigation matrix, responsive shell layout, screen wireframes, design tokens, and approved destructive-action copy |
 | [ADR-001: Application Architecture](./decisions/ADR-001-application-architecture.md) | Modular monolith (React/Vite/TS + FastAPI/Pydantic/SQLAlchemy/Alembic + PostgreSQL) |
 | [ADR-002: Database & Data Model](./decisions/ADR-002-database-and-data-model.md) | PostgreSQL parity (no SQLite tests), `NUMERIC(12,2)` precision, atomic `SELECT ... FOR UPDATE` stock ledger, constraints, and opening-balance convention |
 | [ADR-003: Authentication & Authorization](./decisions/ADR-003-authentication-and-authorization.md) | Backend-managed `HttpOnly` cookie sessions (`user_sessions`), CSRF protection, Argon2id, admin bootstrap, and server-side RBAC |
@@ -45,4 +46,5 @@
 - [x] All five Architecture Decision Records (`ADR-001`–`ADR-005`) authored and marked `Accepted`
 - [x] Engineering conventions, Git workflow, PostgreSQL-only test parity, and security standards documented in `docs/development-standards.md`
 - [x] **Phase 1 Complete:** Git repository initialized, `apps/web` & `apps/api` skeletons built and verified, Docker Compose PostgreSQL (`sims-db` / `sims-db-test`) healthy, Alembic configured, and GitHub Actions CI added
-- [ ] **Next step:** Begin **Phase 2** — UX architecture, wireframes, design tokens, and responsive app shell specification
+- [x] **Phase 2 Complete:** UX specification (`docs/ux-design-system.md`), Tailwind design tokens, accessible UI primitives, responsive role-aware `AppShell`, and component tests passing
+- [ ] **Next step:** Begin **Phase 3** — Database schema migrations, Argon2id cookie-session auth, CSRF protection, admin bootstrap, and RBAC enforcement

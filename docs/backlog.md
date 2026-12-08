@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 1 complete → **Next active milestone: Phase 2**  
+**Current milestone status:** Phase 2 complete → **Next active milestone: Phase 3**  
 
 ---
 
@@ -22,8 +22,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 |---|---|---|---|
 | **Phase 0** | Project Kickoff, Requirements Baseline, ADRs & Standards | **Completed (Phase 0)** | Proposal & kickoff confirmations |
 | **Phase 1** | Repository, Project Skeletons, Docker PostgreSQL & CI | **Completed** | Phase 0 |
-| **Phase 2** | UX Architecture, Wireframes & Visual Design System | **Next Active** | Phase 0 |
-| **Phase 3** | Database Foundation, Auth/Sessions & RBAC | Pending | Phase 1 |
+| **Phase 2** | UX Architecture, Wireframes & Visual Design System | **Completed** | Phase 0 |
+| **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Next Active** | Phase 1 |
 | **Phase 4** | Product Management (CRUD, Search, Archive Policy) | Pending | Phase 2, Phase 3 |
 | **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | Pending | Phase 4 |
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | Pending | Phase 5 |
@@ -70,7 +70,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 2 — UX Architecture, Wireframes & Visual Design System (`Next Active`)
+### Phase 2 — UX Architecture, Wireframes & Visual Design System (`Completed`)
 **Goal:** Define accessible UI tokens, layout shell, and wireframes/specifications for every MVP route before feature UI buildout.  
 **Dependencies:** Phase 0.
 
@@ -81,11 +81,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P2-03` | Specify screen layouts & states for Login, Dashboard, Products, Product Form, Stock In, Stock Out, Low Stock, Reports, Users, Profile | `REQ-01..09` | Every screen defines loading skeleton, empty state, inline field validation, server error banner, and confirmation dialog wording |
 | `P2-04` | Define accessible status indicators (text + icon + color) for In Stock, Low Stock, Out of Stock | `REQ-06`, `REQ-09` | Status is intelligible without color perception; visible `<label>` rules enforced |
 
-**Exit Gate:** Every MVP route has an agreed layout, state matrix, and role visibility specification.
+**Exit Gate:** Every MVP route has an agreed layout, state matrix, and role visibility specification. *(Satisfied)*
 
 ---
 
-### Phase 3 — Database Foundation, Authentication & Authorization
+### Phase 3 — Database Foundation, Authentication & Authorization (`Next Active`)
 **Goal:** Deliver PostgreSQL schema migrations, secure cookie-session auth, admin bootstrap, and server-side RBAC.  
 **Dependencies:** Phase 1.
 
