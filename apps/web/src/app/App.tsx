@@ -17,6 +17,10 @@ import { LoginPage } from "../features/auth/LoginPage";
 import { ProfilePage } from "../features/auth/ProfilePage";
 import { GuestOnly, RequireAdmin, RequireAuth } from "../features/auth/RouteGuards";
 import type { UserProfile } from "../features/auth/types";
+import { ProductCreatePage } from "../features/products/ProductCreatePage";
+import { ProductDetailPage } from "../features/products/ProductDetailPage";
+import { ProductEditPage } from "../features/products/ProductEditPage";
+import { ProductsListPage } from "../features/products/ProductsListPage";
 
 interface ProtectedPlaceholderProps {
   pageTitle: string;
@@ -116,11 +120,31 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/products"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Products"
-                pageDescription="Browse, search, filter, create, update, and archive product records."
-                milestoneNote="Product CRUD and archive workflows will connect to /api/v1/products in Phase 4."
-              />
+              <ProductsListPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/products/new"
+          element={
+            <RequireAuth>
+              <ProductCreatePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/products/:productId"
+          element={
+            <RequireAuth>
+              <ProductDetailPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/products/:productId/edit"
+          element={
+            <RequireAuth>
+              <ProductEditPage />
             </RequireAuth>
           }
         />

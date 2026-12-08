@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 3 complete → **Next active milestone: Phase 4**  
+**Current milestone status:** Phase 4 complete → **Next active milestone: Phase 5**  
 
 ---
 
@@ -24,8 +24,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 1** | Repository, Project Skeletons, Docker PostgreSQL & CI | **Completed** | Phase 0 |
 | **Phase 2** | UX Architecture, Wireframes & Visual Design System | **Completed** | Phase 0 |
 | **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Completed** | Phase 1 |
-| **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Next Active** | Phase 2, Phase 3 |
-| **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | Pending | Phase 4 |
+| **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Completed** | Phase 2, Phase 3 |
+| **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Next Active** | Phase 4 |
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | Pending | Phase 5 |
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | Pending | Phase 3, Phase 5, Phase 6 |
 | **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | Pending | Phase 7 |
@@ -104,7 +104,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 4 — Product Management (`Next Active`)
+### Phase 4 — Product Management (`Completed`)
 **Goal:** Deliver full product CRUD and admin-only zero-balance archive workflow preserving history.  
 **Dependencies:** Phase 2, Phase 3.
 
@@ -115,11 +115,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P4-03` | Build Products list page (search, status/active filters, pagination, badges), Add/Edit Product forms, Product detail view, and Archive confirmation dialog | `REQ-03`, `US-PROD-01..05` | Direct quantity editing absent from edit form; Archive button hidden/disabled for staff and explains zero-balance + history retention |
 | `P4-04` | Add Pytest PostgreSQL integration tests and Vitest component tests for product workflows | `REQ-03` | Duplicate SKU, direct quantity edit rejection, archive pre-conditions, and staff `403` on archive verified |
 
-**Exit Gate:** Authorized users manage active products cleanly; duplicate SKUs and direct quantity overrides fail; archived products keep movement history.
+**Exit Gate:** Authorized users manage active products cleanly; duplicate SKUs and direct quantity overrides fail; archived products keep movement history. *(Satisfied)*
 
 ---
 
-### Phase 5 — Stock-In and Stock-Out Transaction Engine
+### Phase 5 — Stock-In and Stock-Out Transaction Engine (`Next Active`)
 **Goal:** Deliver atomic, concurrency-safe stock-in and stock-out recording with immutable ledger history.  
 **Dependencies:** Phase 4.
 

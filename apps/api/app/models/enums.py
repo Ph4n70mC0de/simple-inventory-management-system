@@ -15,3 +15,12 @@ class TransactionType(StrEnum):
 
     STOCK_IN = "STOCK_IN"
     STOCK_OUT = "STOCK_OUT"
+
+
+class StockStatus(StrEnum):
+    """Computed inventory availability classification for a product."""
+
+    IN_STOCK = "IN_STOCK"
+    LOW_STOCK = "LOW_STOCK"
+    OUT_OF_STOCK = "OUT_OF_STOCK"
+    ARCHIVED = "ARCHIVED"
