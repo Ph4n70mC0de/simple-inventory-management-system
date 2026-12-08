@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 8 complete → **Next active milestone: Phase 9**  
+**Current milestone status:** Phase 9 RC & automated UAT complete *(awaiting external cloud staging deploy & owner sign-off before Phase 10)*  
 
 ---
 
@@ -29,8 +29,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Completed** | Phase 5 |
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Completed** | Phase 3, Phase 5, Phase 6 |
 | **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | **Completed** | Phase 7 |
-| **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | **Next Active** | Phase 8 |
-| **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending | Phase 9 |
+| **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | **RC Ready & Automated UAT Passed** *(Awaiting external host deploy & owner sign-off)* | Phase 8 |
+| **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending owner UAT sign-off | Phase 9 |
 | **Phase 11** | Post-Launch Monitoring & Maintenance (Ongoing) | Ongoing post-launch | Phase 10 |
 
 ---
@@ -182,7 +182,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 9 — Staging Deployment & User Acceptance Testing (UAT) (`Next Active`)
+### Phase 9 — Staging Deployment & User Acceptance Testing (UAT) (`RC Verified — Awaiting Hosted Deploy & Owner Sign-Off`)
 **Goal:** Deploy release candidate to staging with managed PostgreSQL and complete formal UAT against Section 14.5 scenarios.  
 **Dependencies:** Phase 8.
 
@@ -192,11 +192,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P9-02` | Seed fictional staging test accounts and sample products | UAT | Only non-production fictional data present |
 | `P9-03` | Execute full Section 14.5 Acceptance Test Matrix & UAT scripts for `ADMIN` and `INVENTORY_STAFF` | `REQ-01..09` | Normal, boundary, and negative cases verified; defects fixed and regression-tested; owner sign-off recorded |
 
-**Exit Gate:** All MVP acceptance criteria verified in staging and signed off by project owner.
+**Exit Gate:** All MVP acceptance criteria verified in staging and signed off by project owner. *(All 14 Section 14.5 matrix scenarios verified on local Staging Release Candidate in [Staging UAT Checklist](./staging-uat-checklist.md) using [Deployment Guide](./deployment.md); hosted staging URL provisioning and formal owner sign-off remain pending external credentials before Phase 10 cutover.)*
 
 ---
 
-### Phase 10 — Production Deployment & Handover
+### Phase 10 — Production Deployment & Handover (`Next`)
 **Goal:** Launch Version 1.0 securely to production, run smoke checks, and deliver complete user/admin/operations documentation.  
 **Dependencies:** Phase 9.
 

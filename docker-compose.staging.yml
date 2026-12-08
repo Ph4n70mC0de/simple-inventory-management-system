@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sims-staging-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sims_staging}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-staging-db-password}
+      POSTGRES_DB: ${POSTGRES_DB:-sims_staging}
+    ports:
+      - "127.0.0.1:${POSTGRES_STAGING_PORT:-5435}:5432"
+    volumes:
+      - sims_staging_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-sims_staging} -d ${POSTGRES_DB:-sims_staging}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: sims-staging-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: staging
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-sims_staging}:${POSTGRES_PASSWORD:-replace-staging-db-password}@db:5432/${POSTGRES_DB:-sims_staging}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://127.0.0.1:4173,http://localhost:4173}
+      SESSION_SECRET: ${SESSION_SECRET:-replace-with-staging-session-secret}
+      CSRF_SECRET: ${CSRF_SECRET:-replace-with-staging-csrf-secret}
+      LOG_LEVEL: INFO
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8080:8000"
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    container_name: sims-staging-web
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:4173:80"
+
+volumes:
+  sims_staging_pgdata:
