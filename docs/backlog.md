@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 7 complete → **Next active milestone: Phase 8**  
+**Current milestone status:** Phase 8 complete → **Next active milestone: Phase 9**  
 
 ---
 
@@ -28,8 +28,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Completed** | Phase 4 |
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Completed** | Phase 5 |
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Completed** | Phase 3, Phase 5, Phase 6 |
-| **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | **Next Active** | Phase 7 |
-| **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | Pending | Phase 8 |
+| **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | **Completed** | Phase 7 |
+| **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | **Next Active** | Phase 8 |
 | **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending | Phase 9 |
 | **Phase 11** | Post-Launch Monitoring & Maintenance (Ongoing) | Ongoing post-launch | Phase 10 |
 
@@ -166,7 +166,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 8 — Integration, Security, Performance, Accessibility & Backup Rehearsal (`Next Active`)
+### Phase 8 — Integration, Security, Performance, Accessibility & Backup Rehearsal (`Completed`)
 **Goal:** Verify full-system correctness, Playwright E2E flows, security posture, accessibility, query indexes, and backup/restore readiness.  
 **Dependencies:** Phase 7.
 
@@ -178,11 +178,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P8-04` | Performance & query index check on product/transaction pagination and dashboard aggregation | `REQ-02`, `REQ-07` | No N+1 queries; bounded `page_size`; indexed filters verified |
 | `P8-05` | Rehearse PostgreSQL backup and restore in non-production environment | Operations | Restore rehearsal documented with verified data integrity against RPO 24h / RTO 4h targets |
 
-**Exit Gate:** All unit, PostgreSQL integration, component, and E2E suites pass; zero critical/high defects; restore rehearsal documented.
+**Exit Gate:** All unit, PostgreSQL integration, component, and E2E suites pass; zero critical/high defects; restore rehearsal documented. *(Satisfied — see [Phase 8 Hardening Report](./phase-8-hardening-report.md))*
 
 ---
 
-### Phase 9 — Staging Deployment & User Acceptance Testing (UAT)
+### Phase 9 — Staging Deployment & User Acceptance Testing (UAT) (`Next Active`)
 **Goal:** Deploy release candidate to staging with managed PostgreSQL and complete formal UAT against Section 14.5 scenarios.  
 **Dependencies:** Phase 8.
 

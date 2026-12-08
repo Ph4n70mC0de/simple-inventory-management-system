@@ -11,10 +11,12 @@ from app.core.config import get_settings
 
 
 def create_db_engine(database_url: str) -> Engine:
-    """Create a SQLAlchemy engine with connection pre-ping enabled."""
+    """Create a SQLAlchemy engine with pre-ping and connection/pool timeouts."""
     return create_engine(
         database_url,
         pool_pre_ping=True,
+        pool_timeout=15,
+        connect_args={"connect_timeout": 10},
     )
 
 
