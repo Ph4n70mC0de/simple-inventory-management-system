@@ -2,7 +2,7 @@
 
 **Project:** Simple Inventory Management System (SIMS)  
 **Release:** MVP / Version 1.0  
-**Phase Status:** Phase 2 Complete — Ready for Phase 3  
+**Phase Status:** Phase 3 Complete — Ready for Phase 4  
 **Date:** 2026-12-08  
 
 ---
@@ -47,4 +47,5 @@
 - [x] Engineering conventions, Git workflow, PostgreSQL-only test parity, and security standards documented in `docs/development-standards.md`
 - [x] **Phase 1 Complete:** Git repository initialized, `apps/web` & `apps/api` skeletons built and verified, Docker Compose PostgreSQL (`sims-db` / `sims-db-test`) healthy, Alembic configured, and GitHub Actions CI added
 - [x] **Phase 2 Complete:** UX specification (`docs/ux-design-system.md`), Tailwind design tokens, accessible UI primitives, responsive role-aware `AppShell`, and component tests passing
-- [ ] **Next step:** Begin **Phase 3** — Database schema migrations, Argon2id cookie-session auth, CSRF protection, admin bootstrap, and RBAC enforcement
+- [x] **Phase 3 Complete:** PostgreSQL schema migrations (`users`, `user_sessions`, `products`, `stock_transactions`, `audit_logs`), Argon2id cookie-session auth, CSRF protection, rate limiting, admin bootstrap CLI, server-side RBAC, and live Login/Password/Profile UI
+- [ ] **Next step:** Begin **Phase 4** — Product management CRUD, unique SKU validation, pagination/filtering, and admin-only zero-balance archiving

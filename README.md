@@ -60,6 +60,8 @@ docker compose ps
 cd apps/api
 uv sync --dev
 uv run alembic upgrade head
+# One-time initial Administrator bootstrap:
+uv run python -m app.cli.bootstrap_admin --email admin@sims.local --full-name "System Administrator" --password "ReplaceWithStrongPassword!"
 uv run uvicorn app.main:app --reload --port 8000
 ```
 

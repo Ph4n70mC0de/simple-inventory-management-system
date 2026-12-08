@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 2 complete → **Next active milestone: Phase 3**  
+**Current milestone status:** Phase 3 complete → **Next active milestone: Phase 4**  
 
 ---
 
@@ -23,8 +23,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 0** | Project Kickoff, Requirements Baseline, ADRs & Standards | **Completed (Phase 0)** | Proposal & kickoff confirmations |
 | **Phase 1** | Repository, Project Skeletons, Docker PostgreSQL & CI | **Completed** | Phase 0 |
 | **Phase 2** | UX Architecture, Wireframes & Visual Design System | **Completed** | Phase 0 |
-| **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Next Active** | Phase 1 |
-| **Phase 4** | Product Management (CRUD, Search, Archive Policy) | Pending | Phase 2, Phase 3 |
+| **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Completed** | Phase 1 |
+| **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Next Active** | Phase 2, Phase 3 |
 | **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | Pending | Phase 4 |
 | **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | Pending | Phase 5 |
 | **Phase 7** | Inventory/Transaction Reports & Admin User Management | Pending | Phase 3, Phase 5, Phase 6 |
@@ -85,7 +85,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 3 — Database Foundation, Authentication & Authorization (`Next Active`)
+### Phase 3 — Database Foundation, Authentication & Authorization (`Completed`)
 **Goal:** Deliver PostgreSQL schema migrations, secure cookie-session auth, admin bootstrap, and server-side RBAC.  
 **Dependencies:** Phase 1.
 
@@ -100,11 +100,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P3-07` | Build Login, Force Password Change, Profile, and Protected Route Guard UI in React | `REQ-01`, `US-AUTH-01..03` | Role-aware sidebar renders; unauthenticated visits redirect to `/login`; logout clears session & redirects |
 | `P3-08` | Write unit, PostgreSQL integration, and component tests for auth, sessions, CSRF, rate limit, and RBAC | `REQ-01`, `REQ-08` | All auth/RBAC tests pass against isolated Docker PostgreSQL |
 
-**Exit Gate:** Protected endpoints reject anonymous callers (`401`); admin endpoints reject `INVENTORY_STAFF` (`403`); login/logout/session-revocation tests pass.
+**Exit Gate:** Protected endpoints reject anonymous callers (`401`); admin endpoints reject `INVENTORY_STAFF` (`403`); login/logout/session-revocation tests pass. *(Satisfied)*
 
 ---
 
-### Phase 4 — Product Management
+### Phase 4 — Product Management (`Next Active`)
 **Goal:** Deliver full product CRUD and admin-only zero-balance archive workflow preserving history.  
 **Dependencies:** Phase 2, Phase 3.
 

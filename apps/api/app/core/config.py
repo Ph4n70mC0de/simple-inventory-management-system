@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,10 +27,22 @@ class Settings(BaseSettings):
     csrf_secret: str = "replace-with-local-dev-csrf-secret"
     log_level: str = "INFO"
 
+    session_cookie_name: str = "sims_session"
+    csrf_cookie_name: str = "sims_csrf"
+    session_ttl_hours: int = 12
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    login_rate_limit_max_attempts: int = 10
+    login_rate_limit_window_seconds: int = 300
+
     @property
     def cors_origins_list(self) -> list[str]:
         """Parse comma-separated CORS origins into a clean list."""
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def cookie_secure(self) -> bool:
+        """Enable Secure cookie flag outside local development/test HTTP environments."""
+        return self.app_env.lower() not in {"development", "test", "local"}
 
 
 @lru_cache(maxsize=1)
