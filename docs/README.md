@@ -1,0 +1,48 @@
+# Simple Inventory Management System (SIMS) — Documentation Index
+
+**Project:** Simple Inventory Management System (SIMS)  
+**Release:** MVP / Version 1.0  
+**Phase Status:** Phase 1 Complete — Ready for Phase 2  
+**Date:** 2026-12-08  
+
+---
+
+## 1. Documentation Index
+
+| Document | Purpose |
+|---|---|
+| [End-to-End Implementation Plan](./implementation-plan.md) | Complete master technical implementation plan archived verbatim from kickoff |
+| [Requirements Baseline & Scope Register](./requirements.md) | Traceability matrix (`REQ-01..09`), user stories, approved `ADMIN`/`INVENTORY_STAFF` permission matrix, business rules, non-functional requirements, and resolved Appendix A decisions |
+| [Prioritized MVP Backlog](./backlog.md) | Milestone-by-milestone delivery plan (`Phase 0` through `Phase 11`), acceptance criteria, and phase exit gates |
+| [Development Standards & Playbook](./development-standards.md) | Repository layout, React/TS & FastAPI/SQLAlchemy conventions, PostgreSQL-only testing standards, security hygiene, and milestone execution workflow |
+| [ADR-001: Application Architecture](./decisions/ADR-001-application-architecture.md) | Modular monolith (React/Vite/TS + FastAPI/Pydantic/SQLAlchemy/Alembic + PostgreSQL) |
+| [ADR-002: Database & Data Model](./decisions/ADR-002-database-and-data-model.md) | PostgreSQL parity (no SQLite tests), `NUMERIC(12,2)` precision, atomic `SELECT ... FOR UPDATE` stock ledger, constraints, and opening-balance convention |
+| [ADR-003: Authentication & Authorization](./decisions/ADR-003-authentication-and-authorization.md) | Backend-managed `HttpOnly` cookie sessions (`user_sessions`), CSRF protection, Argon2id, admin bootstrap, and server-side RBAC |
+| [ADR-004: Product Archive Policy](./decisions/ADR-004-product-archive-policy.md) | Admin-only soft-delete archiving requiring `quantity_on_hand == 0.00` while preserving movement history |
+| [ADR-005: Hosting & Deployment](./decisions/ADR-005-hosting-and-deployment.md) | Managed PostgreSQL + separate frontend/API hosts, dev/staging/prod isolation, CI/CD, backups, and RPO 24h / RTO 4h targets |
+
+---
+
+## 2. Locked Baseline Summary
+
+- **Frontend:** React + Vite + TypeScript + Tailwind CSS + accessible primitives (Radix UI / shadcn/ui) + Recharts (only where useful)
+- **Backend:** Python + FastAPI + Pydantic + SQLAlchemy + Alembic
+- **Database:** PostgreSQL across all environments — Docker Compose PostgreSQL with isolated test DB for local development and automated tests (**SQLite prohibited for tests**); managed PostgreSQL in staging/production
+- **Authentication & Sessions:** Backend-managed `HttpOnly`, `SameSite`, `Secure` (staging/prod) cookie sessions (`user_sessions` storing hashed tokens) + CSRF protection + Argon2id + controlled admin bootstrap + `must_change_password` on newly created accounts
+- **RBAC:** `ADMIN` (full access including users & product archiving) and `INVENTORY_STAFF` (dashboard, create/update products, stock-in/out, low-stock, reports, own profile)
+- **Inventory Rules:** Unique trimmed `sku`, `NUMERIC(12,2)` quantities, opening balances recorded as documented movements, atomic `SELECT ... FOR UPDATE` updates to `products` + immutable `stock_transactions`, `0 < qty <= minimum_stock_level` low-stock threshold, `0.00` out-of-stock threshold, zero-balance archive rule
+- **Reports & Exclusions:** Current inventory & filtered transaction reports in v1.0 (**CSV export deferred**; online selling, payments, supplier purchasing, AI/ML, barcode/RFID/hardware, multi-branch, and mobile apps excluded)
+- **Operations:** Separate frontend/API/DB hosting, GitHub Actions CI, non-production restore rehearsal before launch, initial targets **RPO = 24 hours** / **RTO = 4 hours**
+
+---
+
+## 3. Phase 0 Exit-Gate Checklist
+
+- [x] Master implementation plan archived verbatim in `docs/implementation-plan.md`
+- [x] All Appendix A open decisions resolved and documented with zero contradictions
+- [x] Requirements baseline (`REQ-01..09`), role permission matrix, and explicit scope exclusions documented in `docs/requirements.md`
+- [x] Prioritized milestone backlog (`Phase 0`–`Phase 11`) with acceptance criteria and exit gates documented in `docs/backlog.md`
+- [x] All five Architecture Decision Records (`ADR-001`–`ADR-005`) authored and marked `Accepted`
+- [x] Engineering conventions, Git workflow, PostgreSQL-only test parity, and security standards documented in `docs/development-standards.md`
+- [x] **Phase 1 Complete:** Git repository initialized, `apps/web` & `apps/api` skeletons built and verified, Docker Compose PostgreSQL (`sims-db` / `sims-db-test`) healthy, Alembic configured, and GitHub Actions CI added
+- [ ] **Next step:** Begin **Phase 2** — UX architecture, wireframes, design tokens, and responsive app shell specification

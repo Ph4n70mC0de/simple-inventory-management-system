@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sims-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sims}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sims_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sims_dev}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - sims_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sims} -d ${POSTGRES_DB:-sims_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db_test:
+    image: postgres:16-alpine
+    container_name: sims-db-test
+    environment:
+      POSTGRES_USER: ${POSTGRES_TEST_USER:-sims}
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:-sims_test_password}
+      POSTGRES_DB: ${POSTGRES_TEST_DB:-sims_test}
+    ports:
+      - "127.0.0.1:${POSTGRES_TEST_PORT:-5434}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_TEST_USER:-sims} -d ${POSTGRES_TEST_DB:-sims_test}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sims_pgdata:
