@@ -29,12 +29,34 @@ describe("Authentication and RBAC route flows", () => {
     const user = userEvent.setup();
     const adminUser = makeUser();
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(JSON.stringify(adminUser), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
+    const emptySummary = {
+      metrics: {
+        total_active_products: 0,
+        total_quantity_on_hand: "0.00",
+        low_stock_count: 0,
+        out_of_stock_count: 0,
+      },
+      attention_products: [],
+      recent_movements: [],
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = String(input);
+      if (url === "/api/v1/dashboard/summary") {
+        return Promise.resolve(
+          new Response(JSON.stringify(emptySummary), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          }),
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(adminUser), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    });
 
     render(
       <MemoryRouter initialEntries={["/login"]}>
@@ -128,9 +150,27 @@ describe("Authentication and RBAC route flows", () => {
     const user = userEvent.setup();
     const staffUser = makeUser({ role: "INVENTORY_STAFF", full_name: "Sam Staff" });
 
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = String(input);
+      if (url === "/api/v1/auth/logout" && init?.method === "POST") {
+        return Promise.resolve(new Response(null, { status: 204 }));
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            metrics: {
+              total_active_products: 0,
+              total_quantity_on_hand: "0.00",
+              low_stock_count: 0,
+              out_of_stock_count: 0,
+            },
+            attention_products: [],
+            recent_movements: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+    });
 
     render(
       <MemoryRouter initialEntries={["/dashboard"]}>

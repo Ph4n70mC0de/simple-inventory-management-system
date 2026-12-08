@@ -2,7 +2,7 @@
 
 **Project:** Simple Inventory Management System (SIMS)  
 **Release:** MVP / Version 1.0  
-**Phase Status:** Phase 5 Complete — Ready for Phase 6  
+**Phase Status:** Phase 6 Complete — Ready for Phase 7  
 **Date:** 2026-12-08  
 
 ---
@@ -50,4 +50,5 @@
 - [x] **Phase 3 Complete:** PostgreSQL schema migrations (`users`, `user_sessions`, `products`, `stock_transactions`, `audit_logs`), Argon2id cookie-session auth, CSRF protection, rate limiting, admin bootstrap CLI, server-side RBAC, and live Login/Password/Profile UI
 - [x] **Phase 4 Complete:** Product CRUD, SKU normalization & duplicate check, search/filter/pagination, admin-only zero-balance archiving with audit logs, and Products UI/tests passing
 - [x] **Phase 5 Complete:** Atomic `SELECT ... FOR UPDATE` stock-in/out engine, immutable ledger endpoints, opening-balance support, real PostgreSQL concurrency/reconciliation tests, and Stock In / Stock Out / Movement History UI
-- [ ] **Next step:** Begin **Phase 6** — Single-query Dashboard summary, Low-Stock monitoring page, and fixture reconciliation tests
+- [x] **Phase 6 Complete:** Consolidated `GET /api/v1/dashboard/summary` and `GET /api/v1/low-stock` endpoints, live Dashboard summary cards/attention table/recent movements, `/low-stock` separated filter UI, and fixture reconciliation tests
+- [ ] **Next step:** Begin **Phase 7** — Basic inventory & transaction reports (without CSV export in v1.0) and complete Administrator user management UI/API

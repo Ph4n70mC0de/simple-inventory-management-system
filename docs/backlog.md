@@ -4,7 +4,7 @@
 **Project:** Simple Inventory Management System (SIMS)  
 **Baseline release:** MVP / Version 1.0  
 **Date:** 2026-12-08  
-**Current milestone status:** Phase 5 complete → **Next active milestone: Phase 6**  
+**Current milestone status:** Phase 6 complete → **Next active milestone: Phase 7**  
 
 ---
 
@@ -26,8 +26,8 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | **Phase 3** | Database Foundation, Auth/Sessions & RBAC | **Completed** | Phase 1 |
 | **Phase 4** | Product Management (CRUD, Search, Archive Policy) | **Completed** | Phase 2, Phase 3 |
 | **Phase 5** | Stock-In & Stock-Out Atomic Transaction Engine | **Completed** | Phase 4 |
-| **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Next Active** | Phase 5 |
-| **Phase 7** | Inventory/Transaction Reports & Admin User Management | Pending | Phase 3, Phase 5, Phase 6 |
+| **Phase 6** | Role-Aware Dashboard & Low-Stock Monitoring | **Completed** | Phase 5 |
+| **Phase 7** | Inventory/Transaction Reports & Admin User Management | **Next Active** | Phase 3, Phase 5, Phase 6 |
 | **Phase 8** | Integration, Security, Performance, Accessibility & Backup Rehearsal | Pending | Phase 7 |
 | **Phase 9** | Staging Deployment & User Acceptance Testing (UAT) | Pending | Phase 8 |
 | **Phase 10** | Production Deployment, Smoke Tests & Handover | Pending | Phase 9 |
@@ -135,7 +135,7 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 
 ---
 
-### Phase 6 — Dashboard and Low-Stock Monitoring (`Next Active`)
+### Phase 6 — Dashboard and Low-Stock Monitoring (`Completed`)
 **Goal:** Deliver single-query dashboard summary, attention table, recent activity, and dedicated Low Stock view.  
 **Dependencies:** Phase 5.
 
@@ -146,11 +146,11 @@ See [Requirements Baseline](./requirements.md), [Development Standards](./develo
 | `P6-03` | Build `/low-stock` view separating/filtering Out of Stock vs Low Stock items | `REQ-06`, `US-LOW-01..02` | Accessible status badges (text + icon + color); direct action links to product detail / Stock In |
 | `P6-04` | Write backend fixture reconciliation tests and frontend Dashboard/Low-Stock component tests | `REQ-02`, `REQ-06` | Totals and thresholds match canonical fixtures |
 
-**Exit Gate:** Dashboard counts, Low Stock view, and product list classifications match 100% under shared business rules.
+**Exit Gate:** Dashboard counts, Low Stock view, and product list classifications match 100% under shared business rules. *(Satisfied)*
 
 ---
 
-### Phase 7 — Reports and User Management Completion
+### Phase 7 — Reports and User Management Completion (`Next Active`)
 **Goal:** Deliver basic inventory and transaction reports (without CSV export in v1.0) and complete administrator user management.  
 **Dependencies:** Phase 3, Phase 5, Phase 6.
 

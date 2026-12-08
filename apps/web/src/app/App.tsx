@@ -17,6 +17,8 @@ import { LoginPage } from "../features/auth/LoginPage";
 import { ProfilePage } from "../features/auth/ProfilePage";
 import { GuestOnly, RequireAdmin, RequireAuth } from "../features/auth/RouteGuards";
 import type { UserProfile } from "../features/auth/types";
+import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { LowStockPage } from "../features/low-stock/LowStockPage";
 import { ProductCreatePage } from "../features/products/ProductCreatePage";
 import { ProductDetailPage } from "../features/products/ProductDetailPage";
 import { ProductEditPage } from "../features/products/ProductEditPage";
@@ -109,11 +111,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/dashboard"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Dashboard"
-                pageDescription="Overview of active products, unit counts, low-stock attention items, and recent movements."
-                milestoneNote="Dashboard metrics and attention tables will connect to GET /api/v1/dashboard/summary in Phase 6."
-              />
+              <DashboardPage />
             </RequireAuth>
           }
         />
@@ -169,11 +167,7 @@ export function AppRoutes({ initialUser = null, skipInitialFetch = false }: AppR
           path="/low-stock"
           element={
             <RequireAuth>
-              <ProtectedPlaceholder
-                pageTitle="Low Stock"
-                pageDescription="Monitor active items at or below minimum stock levels and out-of-stock products."
-                milestoneNote="Low-stock monitoring will connect to GET /api/v1/low-stock in Phase 6."
-              />
+              <LowStockPage />
             </RequireAuth>
           }
         />
