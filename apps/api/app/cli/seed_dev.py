@@ -111,7 +111,7 @@ def seed_dev_products(db: Session, *, actor: User) -> dict[str, int]:
                 payload=StockMovementRequest(
                     product_id=product.id,
                     quantity=spec.opening_quantity,
-                    reference_note="Opening balance — dev seed",
+                    reference_note="Opening balance",
                 ),
                 actor=actor,
             )
