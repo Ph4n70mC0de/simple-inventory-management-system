@@ -143,25 +143,32 @@ def main() -> int:
     engine = create_db_engine(target_url)
     try:
         with Session(engine) as db:
-            admin_user = db.scalar(
+            actor_user = db.scalar(
                 select(User)
-                .where(User.role == UserRole.ADMIN.value, User.is_active.is_(True))
+                .where(User.role == UserRole.INVENTORY_STAFF.value, User.is_active.is_(True))
                 .order_by(User.created_at.asc())
             )
-            if admin_user is None:
+            if actor_user is None:
+                actor_user = db.scalar(
+                    select(User)
+                    .where(User.role == UserRole.ADMIN.value, User.is_active.is_(True))
+                    .order_by(User.created_at.asc())
+                )
+            if actor_user is None:
                 print(
-                    "No active ADMIN user found. Run 'uv run python -m app.cli.bootstrap_admin' "
-                    "before running seed_dev.",
+                    "No active Inventory Staff or Administrator user found. "
+                    "Run 'uv run python -m app.cli.bootstrap_admin' before running seed_dev.",
                     file=sys.stderr,
                 )
                 return 1
 
-            counts = seed_dev_products(db, actor=admin_user)
+            actor_label = f"{actor_user.full_name} ({actor_user.role})"
+            counts = seed_dev_products(db, actor=actor_user)
     finally:
         engine.dispose()
 
     print(
-        f"Seeded dev products ({resolved_env}, db={parsed.database}): "
+        f"Seeded dev products ({resolved_env}, db={parsed.database}, actor={actor_label}): "
         f"products_created={counts['products_created']}, "
         f"transactions_created={counts['transactions_created']}."
     )
